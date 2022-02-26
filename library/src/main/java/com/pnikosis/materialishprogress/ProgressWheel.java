@@ -29,8 +29,6 @@ import android.view.View;
 public class ProgressWheel extends View {
     private static final String TAG = ProgressWheel.class.getSimpleName();
     private final int barLength = 16;
-    private final int barMaxLength = 270;
-    private final long pauseGrowingTime = 200;
     /**
      * *********
      * DEFAULTS *
@@ -51,8 +49,8 @@ public class ProgressWheel extends View {
     private int rimColor = 0x00FFFFFF;
 
     //Paints
-    private Paint barPaint = new Paint();
-    private Paint rimPaint = new Paint();
+    private final Paint barPaint = new Paint();
+    private final Paint rimPaint = new Paint();
 
     //Rectangles
     private RectF circleBounds = new RectF();
@@ -360,6 +358,7 @@ public class ProgressWheel extends View {
     }
 
     private void updateBarLength(long deltaTimeInMilliSeconds) {
+        long pauseGrowingTime = 200;
         if (pausedTimeWithoutGrowing >= pauseGrowingTime) {
             timeStartGrowing += deltaTimeInMilliSeconds;
 
@@ -375,6 +374,7 @@ public class ProgressWheel extends View {
 
             float distance =
                     (float) Math.cos((timeStartGrowing / barSpinCycleTime + 1) * Math.PI) / 2 + 0.5f;
+            int barMaxLength = 270;
             float destLength = (barMaxLength - barLength);
 
             if (barGrowingFromFront) {
